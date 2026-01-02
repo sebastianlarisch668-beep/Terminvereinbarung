@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminbuchung | Ihr Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f9f9f9;
+            --dark-color: #333;
+            --success-color: #2ecc71;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), #1a2530);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Booking Form */
+        .booking-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .booking-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .booking-form h3 {
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        .calendar {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .calendar h3 {
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-day {
+            padding: 12px 5px;
+            text-align: center;
+            font-weight: 600;
+            color: #777;
+        }
+        
+        .calendar-date {
+            padding: 15px 5px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .calendar-date:hover {
+            background-color: #f0f7ff;
+        }
+        
+        .calendar-date.selected {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .calendar-date.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .calendar-date.disabled:hover {
+            background-color: transparent;
+        }
+        
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .time-slot {
+            padding: 10px 15px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .time-slot:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .time-slot.selected {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        /* Services Section */
+        .services {
+            margin-bottom: 60px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h4 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Cookie Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 20px;
+            z-index: 1001;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+        
+        .cookie-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cookie-text {
+            flex: 1;
+            min-width: 300px;
+            margin-right: 20px;
+        }
+        
+        .cookie-text h3 {
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .cookie-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .cookie-btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            border: none;
+        }
+        
+        .cookie-btn.accept {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .cookie-btn.decline {
+            background-color: #666;
+            color: white;
+        }
+        
+        /* Confirmation Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1002;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .modal-icon {
+            font-size: 60px;
+            color: var(--success-color);
+            margin-bottom: 20px;
+        }
+        
+        .modal-content h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .booking-form, .calendar {
+                padding: 25px;
+            }
+            
+            .cookie-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cookie-text {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h3>Cookie-Einstellungen</h3>
+                <p>Wir verwenden Cookies, um Ihnen die bestmögliche Erfahrung auf unserer Website zu bieten. Einige Cookies sind notwendig für die Funktionalität der Seite. Durch Klicken auf "Akzeptieren" stimmen Sie der Verwendung aller Cookies zu.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn accept" id="acceptCookies">Akzeptieren</button>
+                <button class="cookie-btn decline" id="declineCookies">Nur notwendige</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Termin<span>Buchung</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Start</a></li>
+                        <li><a href="#booking">Termin buchen</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Kontakt</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Vereinbaren Sie einen Termin mit mir</h1>
+            <p>Einfach, schnell und unkompliziert. Wählen Sie einen passenden Termin aus und buchen Sie online.</p>
+            <a href="#booking" class="btn">Jetzt Termin buchen</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <!-- Booking Section -->
+            <div class="section-title" id="booking">
+                <h2>Termin buchen</h2>
+                <p>Wählen Sie ein Datum, eine Uhrzeit und füllen Sie das Formular aus, um einen Termin zu vereinbaren.</p>
+            </div>
+            
+            <div class="booking-container">
+                <!-- Booking Form -->
+                <div class="booking-form">
+                    <h3>Ihre Daten</h3>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="name">Vollständiger Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-Mail-Adresse</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefonnummer</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Art des Termins</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">Bitte wählen</option>
+                                <option value="beratung">Erstberatung</option>
+                                <option value="followup">Folgetermin</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="support">Support</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Notizen (optional)</label>
+                            <textarea id="notes" class="form-control" rows="3" placeholder="Haben Sie besondere Wünsche oder Anliegen?"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Termin buchen</button>
+                    </form>
+                </div>
+                
+                <!-- Calendar -->
+                <div class="calendar">
+                    <h3>Verfügbare Termine</h3>
+                    <div class="calendar-grid" id="calendarDays">
+                        <!-- Calendar days will be generated by JavaScript -->
+                    </div>
+                    <div class="time-slots" id="timeSlots">
+                        <!-- Time slots will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Services Section -->
+            <div class="section-title" id="services">
+                <h2>Meine Services</h2>
+                <p>Ich biete verschiedene Arten von Terminen an, je nach Ihren Bedürfnissen.</p>
+            </div>
+            
+            <div class="services">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4>Erstberatung</h4>
+                        <p>Lernen Sie mich und meine Arbeitsweise kennen. In einem 60-minütigen Gespräch besprechen wir Ihre Anliegen.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h4>Folgetermine</h4>
+                        <p>Für bestehende Kunden: Regelmäßige Termine zur Weiterführung unserer Zusammenarbeit.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Workshops</h4>
+                        <p>Gruppentermine zu spezifischen Themen. Dauer und Inhalte werden individuell angepasst.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4>Support</h4>
+                        <p>Kurze Termine für spezifische Fragen oder Problemlösungen. Dauer: 15-30 Minuten.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Kontakt</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Musterstraße 123, 10115 Berlin</p>
+                    <p><i class="fas fa-phone"></i> +49 30 12345678</p>
+                    <p><i class="fas fa-envelope"></i> info@termin-buchung.de</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Öffnungszeiten</h4>
+                    <p>Montag - Freitag: 9:00 - 18:00 Uhr</p>
+                    <p>Samstag: 10:00 - 14:00 Uhr</p>
+                    <p>Sonntag: Geschlossen</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Weitere Informationen</h4>
+                    <p><a href="#" style="color: #ccc;">Datenschutz</a></p>
+                    <p><a href="#" style="color: #ccc;">Impressum</a></p>
+                    <p><a href="#" style="color: #ccc;">AGB</a></p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 TerminBuchung. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Termin erfolgreich gebucht!</h3>
+            <p>Vielen Dank für Ihre Buchung. Sie erhalten in Kürze eine Bestätigung per E-Mail.</p>
+            <p>Ihr gebuchter Termin: <strong id="confirmedDateTime">Dienstag, 15. November 2023, 14:00 Uhr</strong></p>
+            <button class="btn" id="closeModal" style="margin-top: 20px;">Schließen</button>
+        </div>
+    </div>
+
+    <script>
+        // Cookie Banner Funktionen
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cookie Banner anzeigen, wenn nicht bereits akzeptiert
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    document.getElementById('cookieBanner').classList.add('show');
+                }, 1000);
+            }
+            
+            // Cookie-Akzeptieren Button
+            document.getElementById('acceptCookies').addEventListener('click', function() {
+                localStorage.setItem('cookiesAccepted', 'true');
+                document.getElementById('cookieBanner').classList.remove('show');
+                console.log('Cookies wurden akzeptiert');
+            });
+            
+            // Cookie-Ablehnen Button
+            document.getElementById('declineCookies').addEventListener('click', function() {
+                localStorage.setItem('cookiesAccepted', 'false');
+                document.getElementById('cookieBanner').classList.remove('show');
+                console.log('Nur notwendige Cookies wurden akzeptiert');
+            });
+            
+            // Kalender und Zeit-Slots generieren
+            generateCalendar();
+            generateTimeSlots();
+            
+            // Formular-Verarbeitung
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Formulardaten validieren
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const service = document.getElementById('service').value;
+                
+                if (!name || !email || !service) {
+                    alert('Bitte füllen Sie alle erforderlichen Felder aus.');
+                    return;
+                }
+                
+                // Ausgewählten Termin prüfen
+                const selectedDate = document.querySelector('.calendar-date.selected');
+                const selectedTime = document.querySelector('.time-slot.selected');
+                
+                if (!selectedDate || !selectedTime) {
+                    alert('Bitte wählen Sie ein Datum und eine Uhrzeit aus.');
+                    return;
+                }
+                
+                // Bestätigungsmodal anzeigen
+                const dateText = selectedDate.textContent + ' ' + (selectedDate.dataset.month || 'November') + ' 2023';
+                const timeText = selectedTime.textContent;
+                document.getElementById('confirmedDateTime').textContent = dateText + ', ' + timeText + ' Uhr';
+                
+                document.getElementById('confirmationModal').classList.add('show');
+                
+                // Formular zurücksetzen
+                document.getElementById('bookingForm').reset();
+                
+                // Kalender und Zeit-Slots zurücksetzen
+                document.querySelectorAll('.calendar-date.selected').forEach(el => el.classList.remove('selected'));
+                document.querySelectorAll('.time-slot.selected').forEach(el => el.classList.remove('selected'));
+            });
+            
+            // Modal schließen
+            document.getElementById('closeModal').addEventListener('click', function() {
+                document.getElementById('confirmationModal').classList.remove('show');
+            });
+        });
+        
+        // Kalender generieren
+        function generateCalendar() {
+            const calendarGrid = document.getElementById('calendarDays');
+            
+            // Wochentage
+            const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+            weekdays.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+                calendarGrid.appendChild(dayElement);
+            });
+            
+            // Datumszellen (hier für November 2023)
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            
+            // Erster Tag des Monats
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            // Letzter Tag des Monats
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            
+            // Leere Zellen für die Tage vor dem 1. des Monats
+            let dayOfWeek = firstDay.getDay();
+            // Korrektur für Montag als ersten Wochentag
+            dayOfWeek = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+            
+            for (let i = 0; i < dayOfWeek; i++) {
+                const emptyElement = document.createElement('div');
+                emptyElement.className = 'calendar-date disabled';
+                calendarGrid.appendChild(emptyElement);
+            }
+            
+            // Tage des Monats
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const dateElement = document.createElement('div');
+                dateElement.className = 'calendar-date';
+                dateElement.textContent = day;
+                
+                // Heutiges Datum markieren
+                if (day === today.getDate() && currentMonth === today.getMonth()) {
+                    dateElement.style.backgroundColor = '#f0f7ff';
+                    dateElement.style.fontWeight = 'bold';
+                }
+                
+                // Vergangene Tage deaktivieren
+                if (day < today.getDate() && currentMonth === today.getMonth()) {
+                    dateElement.classList.add('disabled');
+                } else {
+                    // Klick-Event für verfügbare Tage
+                    dateElement.addEventListener('click', function() {
+                        // Vorherige Auswahl entfernen
+                        document.querySelectorAll('.calendar-date.selected').forEach(el => {
+                            el.classList.remove('selected');
+                        });
+                        
+                        // Aktuelle Auswahl markieren
+                        this.classList.add('selected');
+                        
+                        // Zeit-Slots für das ausgewählte Datum aktualisieren
+                        updateTimeSlotsForDate(day);
+                    });
+                }
+                
+                calendarGrid.appendChild(dateElement);
+            }
+        }
+        
+        // Zeit-Slots generieren
+        function generateTimeSlots() {
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            const times = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+            
+            times.forEach(time => {
+                const timeSlot = document.createElement('div');
+                timeSlot.className = 'time-slot';
+                timeSlot.textContent = time;
+                
+                timeSlot.addEventListener('click', function() {
+                    // Vorherige Auswahl entfernen
+                    document.querySelectorAll('.time-slot.selected').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                    
+                    // Aktuelle Auswahl markieren
+                    this.classList.add('selected');
+                });
+                
+                timeSlotsContainer.appendChild(timeSlot);
+            });
+        }
+        
+        // Zeit-Slots basierend auf Datum aktualisieren (vereinfachte Version)
+        function updateTimeSlotsForDate(day) {
+            // In einer echten Anwendung würde hier eine API aufgerufen,
+            // um verfügbare Zeiten für das ausgewählte Datum zu erhalten
+            console.log(`Zeit-Slots für den ${day}. werden aktualisiert`);
+            
+            // Für dieses Beispiel deaktivieren wir einige Zeiten für bestimmte Tage
+            const timeSlots = document.querySelectorAll('.time-slot');
+            
+            // Alle Slots wieder aktivieren
+            timeSlots.forEach(slot => {
+                slot.classList.remove('disabled');
+                slot.style.pointerEvents = 'auto';
+                slot.style.opacity = '1';
+            });
+            
+            // Beispiel: Für den 15. sind nur Nachmittagstermine verfügbar
+            if (day === 15) {
+                timeSlots.forEach(slot => {
+                    if (slot.textContent < '13:00') {
+                        slot.classList.add('disabled');
+                        slot.style.pointerEvents = 'none';
+                        slot.style.opacity = '0.5';
+                    }
+                });
+            }
+            
+            // Beispiel: Für den 20. sind alle Termine ausgebucht
+            if (day === 20) {
+                timeSlots.forEach(slot => {
+                    slot.classList.add('disabled');
+                    slot.style.pointerEvents = 'none';
+                    slot.style.opacity = '0.5';
+                });
+                
+                // Hinzufügen einer Nachricht
+                const message = document.createElement('div');
+                message.textContent = 'An diesem Tag sind keine Termine verfügbar';
+                message.style.width = '100%';
+                message.style.textAlign = 'center';
+                message.style.color = '#e74c3c';
+                message.style.marginTop = '10px';
+                message.id = 'unavailableMessage';
+                
+                // Vorhandene Nachricht entfernen
+                const existingMessage = document.getElementById('unavailableMessage');
+                if (existingMessage) existingMessage.remove();
+                
+                document.getElementById('timeSlots').appendChild(message);
+            } else {
+                // Nachricht entfernen, falls vorhanden
+                const existingMessage = document.getElementById('unavailableMessage');
+                if (existingMessage) existingMessage.remove();
+            }
+        }
+        
+        // Smooth scrolling für interne Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
